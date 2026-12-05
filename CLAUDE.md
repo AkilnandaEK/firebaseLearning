@@ -3,7 +3,7 @@ stack: flutter
 runtime_image: ghcr.io/cirruslabs/flutter:stable
 setup: flutter pub get --enforce-lockfile
 lint: flutter analyze
-test: flutter test
+test: flutter test  # expected to FAIL until test/widget_test.dart (default counter test) is replaced; see Tests
 build: flutter build web
 default_branch: main
 protected_paths:
