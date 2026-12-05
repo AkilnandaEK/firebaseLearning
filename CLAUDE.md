@@ -3,7 +3,7 @@ stack: flutter
 runtime_image: ghcr.io/cirruslabs/flutter:stable
 setup: flutter pub get --enforce-lockfile
 lint: flutter analyze
-test: flutter test  # expected to FAIL until test/widget_test.dart (default counter test) is replaced; see Tests
+test: flutter test
 build: flutter build web
 default_branch: main
 protected_paths:
@@ -17,7 +17,7 @@ protected_paths:
   - generated_plugins.cmake
   - GeneratedPluginRegistrant.swift
 related_repos:
-  - BalaMurugan2705/task-to-pr-workflows
+  - task-to-pr-workflows
 ---
 
 # CLAUDE.md
@@ -47,7 +47,7 @@ lib/
   services/
     api_helper.dart         # ApiHelper: singleton wrapping FirebaseAuth.instance; maps error codes to messages
     auth_service.dart       # AuthService: thin app-facing facade that delegates to ApiHelper
-test/widget_test.dart       # Still the default `flutter create` counter test (see Tests)
+test/widget_test.dart       # Firebase-free AppColors test (see Tests)
 ```
 
 - Call chain: screen → `AuthService` → `ApiHelper` → `FirebaseAuth`. Screens must never import
@@ -92,11 +92,9 @@ test/widget_test.dart       # Still the default `flutter create` counter test (s
 ## Tests
 
 - Run them with `flutter test`. Tests must never need live Firebase or the network.
-- **Known state:** `test/widget_test.dart` is the leftover `flutter create` counter test and
-  **currently fails**. The app has no counter, and pumping `MyApp` builds `LoginScreen`, which
-  reaches `FirebaseAuth.instance` and throws
-  `[core/no-app] No Firebase App '[DEFAULT]' has been created`. Replace it rather than trying to
-  make it pass.
+- **Known state:** `test/widget_test.dart` is a Firebase-free `AppColors` test and passes. Pumping
+  `MyApp` or any screen still throws `[core/no-app]` (`LoginScreen` reaches `FirebaseAuth.instance`)
+  until an auth dependency is injected, so do not add such tests without a fake.
 - How to write tests:
   - Unit-test pure logic directly, for example error mapping or validation that you pull out
     into top-level or static functions.
