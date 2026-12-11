@@ -1,30 +1,21 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_auth_app/main.dart';
+import 'package:flutter_auth_app/constants/app_colors.dart';
 
+// Runs without Firebase or network. Screens that reach FirebaseAuth need an
+// injected fake before they can be pumped (see CLAUDE.md, Tests).
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('AppColors gradients use the primary and secondary colours', () {
+    expect(AppColors.primary, const Color(0xFF6366F1));
+    expect(AppColors.secondary, const Color(0xFF4F46E5));
+    expect(AppColors.authGradient.colors, [
+      AppColors.primary,
+      AppColors.secondary,
+    ]);
+    expect(AppColors.dashboardGradient.colors, [
+      AppColors.primary,
+      AppColors.secondary,
+    ]);
   });
 }
